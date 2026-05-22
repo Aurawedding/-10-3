@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>زفاف خلود | دعوة زفاف فاخرة</title>
+  <!-- Google Fonts: خطوط أنيقة تدعم العربية -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0a1620 0%, #050d14 100%);
+      font-family: 'Tajawal', sans-serif;
+      color: #e8eef2;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1a2a36;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b8c7d9;
+      border-radius: 6px;
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 1.8rem 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* تأثير الزجاج المصقول (Glassmorphism) بالوان كحلي وفضي */
+    .glass-card {
+      background: rgba(15, 30, 45, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      border: 1px solid rgba(185, 200, 220, 0.35);
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.4), 0 0 0 0.5px rgba(185, 200, 220, 0.2) inset;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 45px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(200, 215, 235, 0.4) inset;
+    }
+
+    /* الطباعة */
+    h1, h2, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .gold-text {
+      color: #c8d6e5;
+      text-shadow: 0 0 8px rgba(200, 214, 229, 0.4);
+    }
+
+    /* أسماء العروسين */
+    .hero-names {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      margin: 1rem 0 0.5rem;
+      letter-spacing: 0.02em;
+      font-family: 'Tajawal', sans-serif;
+      color: #dce6f0;
+    }
+
+    .ampersand {
+      font-size: 2.2rem;
+      font-family: 'Cormorant Garamond', serif;
+      color: #c8d6e5;
+      margin: 0 0.3rem;
+      display: inline-block;
+    }
+
+    /* أزرار أنيقة بالوان فضية */
+    .elegant-btn {
+      background: rgba(200, 214, 229, 0.1);
+      border: 1px solid rgba(200, 214, 229, 0.6);
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #c8d6e5;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(4px);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .elegant-btn:hover {
+      background: #c8d6e5;
+      color: #0a1620;
+      box-shadow: 0 0 20px rgba(200, 214, 229, 0.6);
+      border-color: #c8d6e5;
+      transform: scale(1.02);
+    }
+
+    /* العد التنازلي */
+    .countdown-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+    .time-unit {
+      background: rgba(10, 25, 40, 0.7);
+      border-radius: 1.2rem;
+      padding: 0.7rem 0;
+      flex: 1;
+      backdrop-filter: blur(4px);
+      border-bottom: 2px solid #c8d6e5;
+    }
+    .time-number {
+      font-size: 2rem;
+      font-weight: 500;
+      font-family: 'Cormorant Garamond', serif;
+      color: #c8d6e5;
+      line-height: 1;
+    }
+    .time-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 400;
+      opacity: 0.8;
+      color: #9ab3cc;
+    }
+
+    /* الزهور العائمة بالوان فضية */
+    .floating-flowers {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .flower {
+      position: absolute;
+      opacity: 0.2;
+      animation: floatFlower 18s infinite ease-in-out;
+      filter: drop-shadow(0 0 6px rgba(200, 214, 229, 0.3));
+    }
+
+    @keyframes floatFlower {
+      0% { transform: translateY(110vh) rotate(0deg) scale(0.6); opacity: 0; }
+      10% { opacity: 0.25; }
+      90% { opacity: 0.25; }
+      100% { transform: translateY(-10vh) rotate(360deg) scale(0.8); opacity: 0; }
+    }
+
+    /* تأثير الظهور عند التمرير */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .map-button {
+      width: 100%;
+      background: rgba(10, 25, 45, 0.7);
+      border-radius: 2rem;
+      padding: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c8d6e5, #c8d6e5, transparent);
+      margin: 2rem 0;
+      opacity: 0.4;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      padding: 2rem 0 1rem;
+      opacity: 0.7;
+      border-top: 1px solid rgba(200, 214, 229, 0.25);
+      margin-top: 2rem;
+      color: #9ab3cc;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.2rem 1.2rem;
+      }
+      .hero-names {
+        font-size: 2.2rem;
+      }
+      .time-number {
+        font-size: 1.5rem;
+      }
+      .glass-card {
+        border-radius: 1.5rem;
+      }
+    }
+
+    .quote-icon {
+      font-size: 2rem;
+      line-height: 1;
+      color: #c8d6e5;
+      opacity: 0.6;
+    }
+    .wedding-date-card {
+      text-align: center;
+      padding: 1.8rem;
+    }
+    /* تحسين للعربية */
+    body, button, input, a {
+      font-family: 'Tajawal', sans-serif;
+    }
+    .date-format {
+      font-family: 'Cormorant Garamond', serif;
+    }
+  </style>
+</head>
+<body>
+
+<!-- زهور عائمة فاخرة بالوان فضية -->
+<div class="floating-flowers">
+  <svg class="flower" width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="right: 5%; animation-duration: 22s; animation-delay: 0s;">
+    <path d="M12 2C12 2 9.5 6 9 8C8.5 10 10 12 12 12C14 12 15.5 10 15 8C14.5 6 12 2 12 2Z" fill="#c8d6e5" fill-opacity="0.5"/>
+    <path d="M12 2C12 2 14.5 6 15 8C15.5 10 14 12 12 12C10 12 8.5 10 9 8C9.5 6 12 2 12 2Z" fill="#dce6f0" fill-opacity="0.4"/>
+    <circle cx="12" cy="12" r="2" fill="#e8f0f8"/>
+  </svg>
+  <svg class="flower" width="56" height="56" viewBox="0 0 24 24" fill="none" style="left: -2%; top: 10%; animation-duration: 26s; animation-delay: 3s;">
+    <path d="M12 1C12 1 8.5 5.5 8 8C7.5 10.5 9.5 13 12 13C14.5 13 16.5 10.5 16 8C15.5 5.5 12 1 12 1Z" fill="#c8d6e5" fill-opacity="0.45"/>
+    <circle cx="12" cy="13" r="2.5" fill="#d0deec" fill-opacity="0.5"/>
+  </svg>
+  <svg class="flower" width="38" height="38" viewBox="0 0 24 24" fill="none" style="right: 80%; top: 60%; animation-duration: 20s; animation-delay: 6s;">
+    <path d="M12 3C12 3 10 6.5 9.5 9C9 11.5 11 13 12 13C13 13 15 11.5 14.5 9C14 6.5 12 3 12 3Z" fill="#d0deec" fill-opacity="0.45"/>
+  </svg>
+  <svg class="flower" width="48" height="48" viewBox="0 0 24 24" fill="none" style="right: 20%; bottom: -5%; animation-duration: 30s; animation-delay: 1s;">
+    <path d="M12 2.5C12 2.5 9 7 8.5 9.5C8 12 10 14 12 14C14 14 16 12 15.5 9.5C15 7 12 2.5 12 2.5Z" fill="#c8d6e5" fill-opacity="0.4"/>
+  </svg>
+  <svg class="flower" width="60" height="60" viewBox="0 0 24 24" fill="none" style="left: 12%; top: 70%; animation-duration: 24s; animation-delay: 9s;">
+    <path d="M12 1C12 1 7.5 5.2 7 8.5C6.5 11.8 9 14 12 14C15 14 17.5 11.8 17 8.5C16.5 5.2 12 1 12 1Z" fill="#b8c7d9" fill-opacity="0.35"/>
+  </svg>
+</div>
+
+<main>
+  <div class="container">
+    <!-- القسم العلوي (Hero) بأسماء العروسين -->
+    <div class="reveal active" style="transition-delay: 0.1s;">
+      <div class="glass-card" style="padding: 2rem 1rem; text-align: center;">
+        <span class="gold-text" style="font-size: 0.9rem; letter-spacing: 4px; text-transform: uppercase;">زفاف</span>
+        <div class="hero-names">
+          <span>ليان</span>
+          <span class="ampersand">&</span>
+          <span>آدم</span>
+        </div>
+        <div style="margin: 1rem 0 0.5rem;">
+          <svg width="40" height="10" viewBox="0 0 120 10" style="margin: 0 auto;">
+            <path d="M20,5 L100,5" stroke="#c8d6e5" stroke-width="0.8" stroke-dasharray="4 4"/>
+            <circle cx="60" cy="5" r="2.5" fill="#c8d6e5"/>
+          </svg>
+        </div>
+        <!-- اقتباس رومانسي قصير -->
+        <div class="quote-icon" style="font-family: serif;">“</div>
+        <p style="font-style: italic; font-size: 1.1rem; max-width: 280px; margin: 0.2rem auto; font-weight: 300;">حين يلتقي روحان في حب لا يزول، يصير العمر لحناً جميلاً.</p>
+        <div class="quote-icon" style="transform: rotate(180deg); display: inline-block;">”</div>
+      </div>
+    </div>
+
+    <!-- بطاقة التاريخ والوقت + العد التنازلي -->
+    <div class="reveal" style="margin-top: 2rem;">
+      <div class="glass-card wedding-date-card">
+        <h2 style="font-size: 1.6rem; font-weight: 500; margin-bottom: 0.5rem;">تاريخ الزفاف</h2>
+        <div style="margin: 1rem 0 0.8rem;">
+          <span style="font-size: 2rem; font-family: 'Cormorant Garamond'; font-weight: 600;" class="gold-text">✧ ٢٢ . ١١ . ٢٠٢٦ ✧</span>
+        </div>
+        <p style="font-size: 1.05rem;">السبت، الساعة الخامسة والنصف مساءً<br><span style="color: #c8d6e5;">✦ 5:30 مساءً - منتصف الليل ✦</span></p>
+        
+        <!-- عداد حي -->
+        <div style="margin-top: 2rem;">
+          <div style="display: flex; justify-content: center; gap: 12px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px;">— العد التنازلي للفرح —</div>
+          <div class="countdown-grid" id="countdownTimer">
+            <div class="time-unit"><div class="time-number" id="days">00</div><div class="time-label">يوم</div></div>
+            <div class="time-unit"><div class="time-number" id="hours">00</div><div class="time-label">ساعة</div></div>
+            <div class="time-unit"><div class="time-number" id="minutes">00</div><div class="time-label">دقيقة</div></div>
+            <div class="time-unit"><div class="time-number" id="seconds">00</div><div class="time-label">ثانية</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم المكان: عنوان قاعة الزفاف + زر فتح الموقع -->
+    <div class="reveal" style="margin-top: 2rem;">
+      <div class="glass-card" style="padding: 1.8rem; text-align: center;">
+        <h2 style="font-size: 1.8rem; font-weight: 500; margin-bottom: 1rem;">مكان الاحتفال</h2>
+        <div style="margin-bottom: 1rem;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c8d6e5" stroke-width="1.2">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" fill="none"/>
+            <circle cx="12" cy="9" r="2.5" stroke="currentColor" fill="#c8d6e530"/>
+          </svg>
+        </div>
+        <p style="font-size: 1.1rem; font-weight: 400; line-height: 1.5;">قصر روزالبا · القاعة الكبرى<br> 240 شارع الحب، باريس 75008، فرنسا</p>
+        <div class="map-button">
+          <a href="https://www.google.com/maps/search/?api=1&query=Château+Rosalba+Grand+Ballroom+240+Rue+de+l%27Amour+Paris" target="_blank" rel="noopener noreferrer" class="elegant-btn" style="width: 100%; text-decoration: none; justify-content: center;">
+            ✦ فتح الموقع على الخريطة ✦
+          </a>
+        </div>
+        <p style="font-size: 0.75rem; margin-top: 1rem; opacity: 0.7;">مواقف سيارات وخدمة انتظار السيارات متوفرة</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <!-- قسم الشكر والامتنان -->
+    <div class="reveal" style="margin-top: 1rem;">
+      <div style="text-align: center; padding: 1rem 0 0.5rem;">
+        <div style="background: radial-gradient(circle at center, rgba(200, 214, 229, 0.08) 0%, rgba(0,0,0,0) 80%); padding: 2rem 1rem; border-radius: 3rem;">
+          <svg width="55" height="55" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#c8d6e5" fill-opacity="0.2" stroke="#c8d6e5" stroke-width="0.6"/>
+          </svg>
+          <h2 style="font-size: 1.9rem; font-weight: 500; margin: 0.5rem 0;" class="gold-text">شكر وامتنان</h2>
+          <p style="font-size: 1rem; max-width: 320px; margin: 0 auto; line-height: 1.5;">وجودكم معنا هو أعظم هدية. <br> لا يمكننا الانتظار للاحتفال بهذه المرحلة الجديدة من حياتنا بين من نحب.</p>
+          <div style="margin-top: 1.5rem; font-size: 0.85rem; font-style: italic;">— بكل حب، ليان وآدم —</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- تذييل جميل -->
+    <footer>
+      <div style="display: flex; justify-content: center; gap: 12px; margin-bottom: 1rem;">
+        <span style="font-size: 1.1rem;">✧</span> <span style="letter-spacing: 1px;">اتحاد خالد</span> <span style="font-size: 1.1rem;">✧</span>
+      </div>
+      <p>سيتم إرسال تفاصيل تأكيد الحضور لاحقاً · نرجو الرد قبل ١ نوفمبر</p>
+      <p style="margin-top: 1rem; font-size: 0.7rem;">© ٢٠٢٦ — احتفال بالأبدية</p>
+    </footer>
+  </div>
+</main>
+
+<script>
+  // تحديد تاريخ الزفاف: 22 نوفمبر 2026 الساعة 5:30 مساءً
+  const weddingDate = new Date(2026, 10, 22, 17, 30, 0);
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = weddingDate.getTime() - now;
+
+    if (distance < 0) {
+      document.getElementById('days').innerHTML = '00';
+      document.getElementById('hours').innerHTML = '00';
+      document.getElementById('minutes').innerHTML = '00';
+      document.getElementById('seconds').innerHTML = '00';
+      const timerDiv = document.getElementById('countdownTimer');
+      if(timerDiv && !document.querySelector('.celebrate-msg')) {
+        const msg = document.createElement('div');
+        msg.className = 'celebrate-msg';
+        msg.style.marginTop = '1rem';
+        msg.style.fontSize = '0.9rem';
+        msg.style.color = '#c8d6e5';
+        msg.innerHTML = '✨ اليوم هو يوم الفرح العظيم! ✨';
+        timerDiv.parentNode.appendChild(msg);
+      }
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (86400000)) / (3600000));
+    const minutes = Math.floor((distance % 3600000) / 60000);
+    const seconds = Math.floor((distance % 60000) / 1000);
+
+    document.getElementById('days').innerHTML = days < 10 ? '0' + days : days;
+    document.getElementById('hours').innerHTML = hours < 10 ? '0' + hours : hours;
+    document.getElementById('minutes').innerHTML = minutes < 10 ? '0' + minutes : minutes;
+    document.getElementById('seconds').innerHTML = seconds < 10 ? '0' + seconds : seconds;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // مراقبة التمرير لتأثير الظهور التدريجي
+  const revealElements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      }
+    });
+  }, { threshold: 0.2, rootMargin: "0px 0px -30px 0px" });
+  
+  revealElements.forEach(el => observer.observe(el));
+
+  window.addEventListener('load', () => {
+    revealElements.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 100) {
+        el.classList.add('active');
+      }
+    });
+  });
+</script>
+
+<style>
+  /* تعزيزات إضافية للفخامة والحداثة */
+  .glass-card, .map-button, .time-unit {
+    transition: all 0.25s ease;
+  }
+  .hero-names span {
+    display: inline-block;
+    animation: gentleGlow 3s infinite alternate;
+  }
+  @keyframes gentleGlow {
+    0% { text-shadow: 0 0 0px rgba(200, 214, 229, 0.1);}
+    100% { text-shadow: 0 0 10px rgba(200, 214, 229, 0.5);}
+  }
+  .container::before {
+    content: '';
+    position: absolute;
+    top: 15%;
+    right: -10%;
+    width: 120%;
+    height: 40%;
+    background: radial-gradient(circle, rgba(200, 214, 229, 0.03) 0%, rgba(0,0,0,0) 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wedding-date-card p span {
+    background: linear-gradient(135deg, #c8d6e5, #e0e8f0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 500;
+  }
+</style>
+</body>
+</html>
